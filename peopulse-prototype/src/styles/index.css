@@ -1,0 +1,35 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Pas d'effet élastique quand on dépasse le haut ou le bas de la page. */
+  html, body { overscroll-behavior: none; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--fond-page);
+    color: var(--texte-courant);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 26px;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 2px solid var(--action-primaire);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .titre-h1 { @apply font-titre text-h1 font-bold text-texte-principal; }
+  .titre-h2 { @apply font-titre text-h2 font-semibold text-texte-principal; }
+  .titre-h3 { @apply font-titre text-h3 font-semibold text-texte-principal; }
+  .texte-chiffre { @apply font-titre text-chiffre font-semibold text-texte-principal; }
+  .carte { @apply rounded-carte bg-fond-surface; }
+  .sr-only-focusable:not(:focus) { @apply sr-only; }
+}

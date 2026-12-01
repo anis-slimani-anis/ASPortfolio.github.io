@@ -1,0 +1,51 @@
+/* Design tokens · repris de la maquette Figma (page « 02 Design System »). */
+:root {
+  --texte-principal: #120d5b;
+  --texte-courant: #333333;
+  --texte-secondaire: #5b6175;
+  --texte-inverse: #ffffff;
+  --texte-lien: #a82d4d;
+
+  --action-primaire: #c0385a;
+  --action-primaire-survol: #a82d4d;
+  --action-secondaire: #e8e7f4;
+  --action-secondaire-survol: #d9d7ee;
+  --action-desactive: #dfe3ea;
+
+  --fond-page: #eef1f5;
+  --fond-surface: #ffffff;
+  --fond-teinte: #fdf0f3;
+  --gris-50: #f7f9fb;
+
+  --bordure-defaut: #dfe3ea;
+  --bordure-forte: #9aa0ae;
+
+  --statut-travaille: #1f8a5b;
+  --statut-travaille-fond: #e3f3ea;
+  --statut-frais: #2f6fdb;
+  --statut-frais-fond: #e4edfb;
+  --statut-absence: #d0602a;
+  --statut-absence-fond: #fce7dc;
+  --statut-ferie: #6a55d6;
+  --statut-ferie-fond: #ece8fc;
+
+  --retour-succes: #1f8a5b;
+  --retour-succes-fond: #e3f3ea;
+  --retour-info: #2f6fdb;
+  --retour-info-fond: #e4edfb;
+  --retour-alerte: #c98516;
+  --retour-alerte-fond: #fdf1dc;
+  --retour-bloquant: #d92d20;
+  --retour-bloquant-fond: #fde7e5;
+
+  --marine-900: #120d5b;
+
+  /* Ajustement accessibilité (AA) : texte des pastilles posé sur fond teinté.
+     Le point garde la couleur du token, le libellé est un cran plus foncé. */
+  --statut-travaille-texte: #17704a;
+  --statut-frais-texte: #2459b8;
+  --statut-absence-texte: #a8481a;
+  --statut-ferie-texte: #5541c0;
+  --statut-neutre-texte: #4f5568;
+  --statut-neutre-fond: #e9ecf1;
+}
