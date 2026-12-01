@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, useNavigate, useSearchParams } from 'react-r
 import { Bandeau } from '../components/Bandeau';
 import { BarreDemo } from '../components/BarreDemo';
 import { BarrePortail, liensConsultant, liensManager } from '../components/BarrePortail';
+import { allerA } from '../components/Icones';
 import { Scenario } from '../domain/data';
 import { DATE_DEPART, DATE_RETOUR, useApp } from '../store/useApp';
 import { tracker } from '../test/tracker';
@@ -22,7 +23,7 @@ function useParametresDemo() {
     params.delete('date');
     setParams(params, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [params]);
 }
 
 /** En mode test : compte les clics par écran et les retours arrière du navigateur. */
@@ -60,7 +61,7 @@ export function Shell({ role }: { role: 'consultant' | 'manager' }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <a href="#contenu" className="sr-only-focusable absolute left-2 top-2 z-[60] rounded-carte bg-fond-surface px-4 py-2 text-texte-lien">Aller au contenu</a>
+      <button type="button" onClick={() => allerA('contenu')} className="sr-only-focusable absolute left-2 top-2 z-[60] rounded-carte bg-fond-surface px-4 py-2 text-texte-lien">Aller au contenu</button>
       <Bandeau />
       {testParticipant && <BarreTest />}
       {role === 'consultant' ? (

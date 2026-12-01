@@ -3,6 +3,7 @@ import { Bandeau } from '../components/Bandeau';
 import { LienBouton } from '../components/Bouton';
 import { Pastille, StatutPastille, Tag } from '../components/Pastille';
 import { Wordmark } from '../components/Wordmark';
+import { allerA } from '../components/Icones';
 import { releveFor } from '../domain/data';
 import { formatDays, formatEuros, monthTotals } from '../domain/rules';
 import { ApercuReleve } from './ApercuReleve';
@@ -35,17 +36,17 @@ export function Accueil() {
   const dec = monthTotals(releveFor('maquette'), '2026-12');
   return (
     <div className="min-h-screen bg-fond-surface">
-      <a href="#contenu" className="sr-only-focusable absolute left-2 top-2 z-[60] rounded-carte bg-fond-surface px-4 py-2 text-texte-lien">Aller au contenu</a>
+      <button type="button" onClick={() => allerA('contenu')} className="sr-only-focusable absolute left-2 top-2 z-[60] rounded-carte bg-fond-surface px-4 py-2 text-texte-lien">Aller au contenu</button>
       <Bandeau />
       <header className="bg-fond-surface">
         <div className="mx-auto flex h-[72px] max-w-[1344px] items-center justify-between gap-6 px-4 md:px-8 lg:h-[100px] lg:px-12 xl:px-0">
           <Link to="/" className="rounded-option" aria-label="peopulse, accueil du prototype"><Wordmark /></Link>
           <nav aria-label="Sections de la page" className="hidden lg:block">
             <ul className="flex gap-8 text-corps text-texte-secondaire">
-              <li><a className="hover:text-texte-principal" href="#pieges">Le cas</a></li>
-              <li><a className="hover:text-texte-principal" href="#proposition">Ma proposition</a></li>
-              <li><a className="hover:text-texte-principal" href="#mesure">La mesure</a></li>
-              <li><a className="hover:text-texte-principal" href="#methode">Ma méthode</a></li>
+              <li><button type="button" className="rounded-option hover:text-texte-principal" onClick={() => allerA('pieges')}>Le cas</button></li>
+              <li><button type="button" className="rounded-option hover:text-texte-principal" onClick={() => allerA('proposition')}>Ma proposition</button></li>
+              <li><button type="button" className="rounded-option hover:text-texte-principal" onClick={() => allerA('mesure')}>La mesure</button></li>
+              <li><button type="button" className="rounded-option hover:text-texte-principal" onClick={() => allerA('methode')}>Ma méthode</button></li>
             </ul>
           </nav>
           <LienBouton to="/app" className="hidden md:inline-flex">Essayer le prototype</LienBouton>

@@ -10,73 +10,54 @@ après-midi au dimanche 3 janvier, deux fériés (25 décembre, 1er janvier), un
 
 ## URL
 
-| Environnement | Branche | URL |
-|---|---|---|
-| Production | `main` | _à compléter après le premier déploiement Vercel_ |
-| Test (staging) | `staging` | _à compléter après le premier déploiement Vercel_ |
+Publié avec le portfolio, par GitHub Pages, sur une **URL non listée** (aucun lien depuis le site,
+absent du sitemap, `noindex`), comme `/dalma-malus/` :
 
-Pages utiles :
+**https://anisslimani.com/peopulse-releve/**
 
-| Chemin | Écran |
+| Adresse | Écran |
 |---|---|
-| `/` | Page d'accueil du cas |
-| `/app` | Écran 1 · Mon relevé (date simulée : vendredi 18 décembre) |
-| `/app?scenario=vierge` | Écran 1 sans absence ni frais (départ des tests) |
-| `/app/recap` | Écran 4 · Le récap avant envoi |
-| `/manager` | Écran 5 · Vue manager (bonus) |
-| `/app?date=2027-01-04` | Écran 6 · Le retour du 4 janvier |
-| `/test` | Accueil d'un participant au test |
-| `/test/resultats` | Résultats des tests et export |
+| `/peopulse-releve/` | Page d'accueil du cas |
+| `/peopulse-releve/#/app` | Écran 1 · Mon relevé (date simulée : vendredi 18 décembre) |
+| `/peopulse-releve/#/app?scenario=vierge` | Écran 1 sans absence ni frais (départ des tests) |
+| `/peopulse-releve/#/app/recap` | Écran 4 · Le récap avant envoi |
+| `/peopulse-releve/#/manager` | Écran 5 · Vue manager (bonus) |
+| `/peopulse-releve/#/app?date=2027-01-04` | Écran 6 · Le retour du 4 janvier |
+| `/peopulse-releve/#/test` | Accueil d'un participant au test |
+| `/peopulse-releve/#/test/resultats` | Résultats des tests et export |
+
+Le routeur est en mode hash (`#/…`) parce que GitHub Pages ne sait pas renvoyer toutes les routes
+vers `index.html`. Un lien collé ou une page rechargée marche donc toujours.
 
 Les écrans 2 (absence) et 3 (frais) s'ouvrent depuis l'écran 1. La barre « Démo », en bas à gauche,
 change de rôle, de date, de scénario et réinitialise tout. Elle est masquée en mode test.
 
 ## Lancer en local
 
-Node 20 ou plus.
+Node 20 ou plus, depuis ce dossier :
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173
+npm run dev          # http://localhost:5173/peopulse-releve/
 ```
 
 ```bash
 npm test             # Vitest : règles métier (24 tests)
-npm run e2e          # Playwright : parcours complet, manager, retour, clavier, garde-fous, accessibilité (15 tests)
+npm run e2e          # Playwright : parcours complet, manager, retour, clavier, garde-fous, accessibilité
 npm run captures     # Captures 1440 / 1024 / 768 / 390 dans docs/captures/
-npm run build        # Build de production dans dist/
 ```
 
-Playwright construit l'application et lance `vite preview` tout seul (port 4173).
+## Publier une nouvelle version
 
-## Déployer sur Vercel
-
-Le dossier contient un `vercel.json` (build Vite, réécriture des routes vers `index.html`,
-en-tête `X-Robots-Tag: noindex, nofollow`).
-
-1. Mettre ce dossier dans un dépôt GitHub. Le plus simple : un dépôt dédié `peopulse-prototype`
-   avec deux branches, `main` et `staging`. (Si le dossier reste dans un autre dépôt, indiquer
-   `peopulse-prototype` comme **Root Directory** à l'étape 2.)
-2. Sur vercel.com : **Add New… → Project**, importer le dépôt. Framework : Vite. Build : `npm run build`.
-   Sortie : `dist`.
-3. **Settings → Git → Production Branch** : `main`. Chaque push sur `main` met à jour la production.
-4. Chaque push sur `staging` crée un déploiement de test (preview). Pour une adresse stable :
-   **Settings → Domains → Add**, par exemple `peopulse-proto-staging.vercel.app`, rattaché à la branche `staging`.
-5. Reporter les deux URL dans le tableau en haut de ce fichier.
-
-En ligne de commande, avec la CLI Vercel :
+Le code source est ici, dans `peopulse-prototype/`. La version publiée est le dossier
+`peopulse-releve/` à la racine du dépôt, généré par le build.
 
 ```bash
-npx vercel link
+npm run build        # régénère ../peopulse-releve/
 ```
 
-```bash
-npx vercel deploy          # déploiement de test
-```
-
-```bash
-npx vercel deploy --prod   # production
-```
+Puis commiter `peopulse-releve/` avec le reste : GitHub Pages le met en ligne au merge sur `main`,
+comme le reste du portfolio. Pas de Vercel, pas d'autre service.
 
 ## Mode test utilisateur
 
@@ -148,6 +129,8 @@ docs/captures/   les captures du prototype, 1440 / 1024 / 768 / 390
   ton (`--statut-*-texte`). Points, fonds et icônes gardent les couleurs du design system.
 - **Colonne gauche** : 400 px à partir de 1440 px, 320 px entre 1024 et 1440 px pour laisser
   respirer les cases jour.
+- **Pas de `robots.txt`** : le site n'en a pas, et un `Disallow` empêcherait les moteurs de lire le `noindex`.
+  Même traitement que `/dalma-malus/`.
 - **Manager** : l'exemple de l'hôtel à 142 € est signalé par une alerte « Ceci est un exemple ».
 - **Justificatif** : le fichier n'est jamais envoyé, seul son nom est gardé. Un bouton « Utiliser
   l'exemple » aide les participants qui n'ont pas de fichier sous la main.
@@ -155,6 +138,6 @@ docs/captures/   les captures du prototype, 1440 / 1024 / 768 / 390
 ## Garde-fous
 
 - Bandeau permanent : « Prototype réalisé par Anis Slimani pour un cas pratique Peopulse. Données fictives. Site non officiel. »
-- `<meta name="robots" content="noindex, nofollow">`, `robots.txt` qui interdit tout, en-tête `X-Robots-Tag` sur Vercel.
+- `<meta name="robots" content="noindex, nofollow">` sur la page. Aucun lien depuis le portfolio, absent de `sitemap.xml`.
 - Le mot « peopulse » est écrit en texte (Poppins Bold, framboise). Aucune image du site peopulse.com.
 - Participants identifiés par un code (P1 à P9) seulement.

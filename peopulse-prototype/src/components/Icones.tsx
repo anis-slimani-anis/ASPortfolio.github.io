@@ -16,3 +16,12 @@ export const IconeMenu = ({ className = 'h-6 w-6' }: P) => (
 export const IconeChevron = ({ className = 'h-4 w-4' }: P) => (
   <svg {...base} className={className} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6l4 4 4-4" /></svg>
 );
+
+/** Fait défiler jusqu'à une section et y place le focus (remplace les ancres « # » en routeur hash). */
+export function allerA(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.focus({ preventScroll: true });
+}

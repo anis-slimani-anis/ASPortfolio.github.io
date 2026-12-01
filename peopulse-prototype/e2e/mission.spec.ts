@@ -8,7 +8,7 @@ test.describe('Mission utilisateur complète (mode test, scénario vierge)', () 
     await propre(page);
 
     // Accueil du test : code + consentement, puis la mission.
-    await page.goto('/test');
+    await page.goto('#/test');
     const voir = page.getByRole('button', { name: 'Voir ma mission' });
     await expect(voir).toBeDisabled();
     await page.getByLabel('Votre code participant').selectOption('P3');
@@ -170,13 +170,19 @@ test('clavier : la modale piège le focus et se ferme avec Échap', async ({ pag
   await expect(bouton).toBeFocused();
 });
 
-test('garde-fous : bandeau, noindex, robots.txt', async ({ page, request }) => {
-  for (const url of ['/', '/app', '/manager', '/test']) {
+test('garde-fous : bandeau et noindex sur chaque page', async ({ page }) => {
+  for (const url of ['#/', '#/app', '#/manager', '#/test']) {
     await page.goto(url);
     await expect(page.getByText('Prototype réalisé par Anis Slimani pour un cas pratique Peopulse. Données fictives. Site non officiel.')).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   }
-  const robots = await request.get('/robots.txt');
-  expect(await robots.text()).toContain('Disallow: /');
+});
+
+test('les paramètres ?date et ?scenario marchent aussi sans recharger la page', async ({ page }) => {
+  await ouvrirMaquette(page, '/manager');
+  await page.goto('#/app?date=2027-01-04');
+  await expect(page.getByRole('heading', { name: 'Bon retour, Léa !' })).toBeVisible();
+  await page.goto('#/app?scenario=vierge&date=2026-12-18');
+  await expect(page.getByRole('button', { name: /Ven 18 : à compléter/ })).toBeVisible();
 });

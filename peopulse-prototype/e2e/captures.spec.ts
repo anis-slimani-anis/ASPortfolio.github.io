@@ -36,7 +36,7 @@ for (const { w, h } of LARGEURS) {
 
     test(`accueil ${w}`, async ({ page }) => {
       await propre(page);
-      await page.goto('/');
+      await page.goto('#/');
       await page.waitForTimeout(400);
       await shot(page, '00-accueil', w);
     });
@@ -92,9 +92,9 @@ for (const { w, h } of LARGEURS) {
 
     test(`mode test ${w}`, async ({ page }) => {
       await propre(page);
-      await page.goto('/test');
+      await page.goto('#/test');
       await shot(page, '07-test-accueil', w);
-      await page.goto('/test/resultats');
+      await page.goto('#/test/resultats');
       await shot(page, '08-test-resultats', w);
     });
   });

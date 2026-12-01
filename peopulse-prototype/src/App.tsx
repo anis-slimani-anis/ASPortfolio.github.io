@@ -19,13 +19,13 @@ export function App() {
   return (
     <Routes>
       <Route path="/" element={<Accueil />} />
-      <Route path="/app" element={<Shell role="consultant" />}>
+      <Route path="/app" element={<Shell key="consultant" role="consultant" />}>
         <Route index element={<AccueilApp />} />
         <Route path="semaine/:n" element={<VueSemaine />} />
         <Route path="recap" element={<Recap />} />
         <Route path="hors-perimetre/:nom" element={<HorsPerimetre role="consultant" />} />
       </Route>
-      <Route path="/manager" element={<Shell role="manager" />}>
+      <Route path="/manager" element={<Shell key="manager" role="manager" />}>
         <Route index element={<Manager />} />
         <Route path="hors-perimetre/:nom" element={<HorsPerimetre role="manager" />} />
       </Route>
