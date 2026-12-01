@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useVerrouDefilement } from '../lib/verrouDefilement';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IconeFermer, IconeMenu } from './Icones';
 import { Wordmark } from './Wordmark';
@@ -8,7 +9,20 @@ export interface LienPortail { libelle: string; to: string; actif?: boolean }
 /** Barre portail : wordmark, liens, puce mission, avatar. Lien actif souligné en framboise 3 px. Menu sous 768 px. */
 export function BarrePortail({ liens, puce, initiales, nom }: { liens: LienPortail[]; puce: string; initiales: string; nom: string }) {
   const [ouvert, setOuvert] = useState(false);
+  const bouton = useRef<HTMLButtonElement>(null);
   const loc = useLocation();
+  useVerrouDefilement(ouvert);
+  // Échap ferme le menu et rend le focus au bouton
+  useEffect(() => {
+    if (!ouvert) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOuvert(false);
+      bouton.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [ouvert]);
   useEffect(() => {
     setOuvert(false);
   }, [loc.pathname]);
@@ -44,6 +58,7 @@ export function BarrePortail({ liens, puce, initiales, nom }: { liens: LienPorta
           <span className="hidden rounded-pastille bg-fond-teinte px-3.5 py-1.5 whitespace-nowrap text-libelle text-texte-principal lg:inline-block">{puce}</span>
           <span role="img" aria-label={nom} className="flex h-10 w-10 items-center justify-center rounded-full bg-marine-900 text-libelle text-texte-inverse">{initiales}</span>
           <button
+            ref={bouton}
             type="button"
             className="flex h-10 w-10 items-center justify-center rounded-option text-texte-principal hover:bg-fond-teinte md:hidden"
             aria-expanded={ouvert}
@@ -55,6 +70,9 @@ export function BarrePortail({ liens, puce, initiales, nom }: { liens: LienPorta
           </button>
         </div>
       </div>
+      {ouvert && (
+        <div aria-hidden className="absolute inset-x-0 top-full h-[100dvh] bg-[rgba(18,13,91,0.42)] md:hidden" onClick={() => setOuvert(false)} />
+      )}
       {ouvert && (
         <nav id="menu-portail" aria-label="Navigation principale" className="absolute inset-x-0 top-full bg-fond-surface px-4 pb-4 md:hidden">
           <ul className="flex flex-col">

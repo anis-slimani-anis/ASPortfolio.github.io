@@ -186,3 +186,45 @@ test('les paramètres ?date et ?scenario marchent aussi sans recharger la page',
   await page.goto('#/app?scenario=vierge&date=2026-12-18');
   await expect(page.getByRole('button', { name: /Ven 18 : à compléter/ })).toBeVisible();
 });
+
+test.describe('défilement verrouillé derrière les fenêtres', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('pas d\'effet élastique au bout de la page', async ({ page }) => {
+    await ouvrirMaquette(page);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overscrollBehaviorY)).toBe('none');
+    expect(await page.evaluate(() => getComputedStyle(document.body).overscrollBehaviorY)).toBe('none');
+  });
+
+  test('modale, panneau et menu mobile figent la page puis rendent la position', async ({ page }) => {
+    await ouvrirMaquette(page);
+    const ouvrirEtVerifier = async (ouvrir: () => Promise<void>, fermer: () => Promise<void>) => {
+      await page.evaluate(() => window.scrollTo(0, 300));
+      await page.waitForTimeout(100);
+      await ouvrir();
+      expect(await page.evaluate(() => document.body.style.position)).toBe('fixed');
+      await page.mouse.wheel(0, 800);
+      await page.waitForTimeout(150);
+      expect(await page.evaluate(() => document.body.style.top)).toBe('-300px');
+      await fermer();
+      expect(await page.evaluate(() => document.body.style.position)).toBe('');
+      expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(300);
+    };
+
+    // Menu mobile (Échap ferme)
+    await ouvrirEtVerifier(
+      () => page.getByRole('button', { name: 'Ouvrir le menu' }).dispatchEvent('click'),
+      async () => { await page.keyboard.press('Escape'); await expect(page.getByRole('button', { name: 'Ouvrir le menu' })).toBeFocused(); },
+    );
+    // Modale d'absence
+    await ouvrirEtVerifier(
+      () => page.getByRole('button', { name: 'Déclarer une absence' }).dispatchEvent('click'),
+      () => page.keyboard.press('Escape'),
+    );
+    // Panneau de frais
+    await ouvrirEtVerifier(
+      () => page.getByRole('button', { name: '+ Ajouter un frais' }).dispatchEvent('click'),
+      () => page.getByRole('dialog').getByRole('button', { name: 'Annuler' }).click(),
+    );
+  });
+});

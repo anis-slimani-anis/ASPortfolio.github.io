@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useVerrouDefilement } from '../lib/verrouDefilement';
 import { IconeFermer } from './Icones';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -8,6 +9,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([t
 function usePiegeFocus(ref: React.RefObject<HTMLElement>, onClose: () => void) {
   const fermer = useRef(onClose);
   fermer.current = onClose;
+  useVerrouDefilement();
   useEffect(() => {
     const avant = document.activeElement as HTMLElement | null;
     const el = ref.current!;
@@ -33,12 +35,9 @@ function usePiegeFocus(ref: React.RefObject<HTMLElement>, onClose: () => void) {
       }
     };
     document.addEventListener('keydown', onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = overflow;
-      avant?.focus?.();
+      avant?.focus?.({ preventScroll: true });
     };
   }, [ref]);
 }
@@ -66,7 +65,7 @@ interface FenetreProps {
   pied: ReactNode;
 }
 
-const voile = 'fixed inset-0 z-50 bg-[rgba(18,13,91,0.42)]';
+const voile = 'fixed inset-0 z-50 overscroll-contain bg-[rgba(18,13,91,0.42)]';
 
 /** Fenêtre modale (680 px), plein écran sous 768 px. Seule avec le panneau à porter une ombre. */
 export function Modale({ titre, sousTitre, onClose, children, pied }: FenetreProps) {
@@ -95,7 +94,7 @@ export function Panneau({ titre, sousTitre, onClose, children, pied }: FenetrePr
   return createPortal(
     <div className={voile} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={titreId} className="absolute inset-y-0 right-0 flex w-full flex-col bg-fond-surface shadow-modale md:w-[560px]">
-        <div className="flex-1 overflow-y-auto px-5 pb-8 pt-6 md:px-7">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 pb-8 pt-6 md:px-7">
           <EnTeteFenetre titreId={titreId} titre={titre} sousTitre={sousTitre} onClose={onClose} />
           <div className="mt-8">{children}</div>
         </div>
