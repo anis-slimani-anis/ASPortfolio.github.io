@@ -27,6 +27,18 @@
         "--strictPort"
       ],
       "port": 8080
+    },
+    {
+      "name": "peopulse",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/Users/admin/Documents/GitHub/ASPortfolio.github.io/sncf-redesign-src/node_modules/vite/bin/vite.js",
+        "/private/tmp/claude-501/-Users-admin-Documents-GitHub-ASPortfolio-github-io/d4da0cbb-dd40-474a-8c7d-16c9d1ea8edd/scratchpad/peopulse",
+        "--port",
+        "8081",
+        "--strictPort"
+      ],
+      "port": 8081
     }
   ]
 }
